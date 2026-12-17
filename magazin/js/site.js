@@ -797,9 +797,19 @@
     ctx.putImageData(out, 0, 0);
   }
 
+  function photoCanTint(product) {
+    if (!product || product.cat !== "marcaje" || !product.colors) return false;
+    return product.colors.indexOf("galben") !== -1 && product.colors.indexOf("gri") !== -1 && product.colors.indexOf("negru") !== -1;
+  }
+
   function tintedPhotoHTML(product, color) {
     var base = (product.colors && product.colors[0]) || "";
     return '<canvas class="photo" role="img" data-tint="' + esc(product.id) + '" data-color="' + esc(color || base) + '" data-base="' + esc(base) + '"></canvas>';
+  }
+
+  function shotHTML(product, color, alt) {
+    if (!photoCanTint(product)) return photoHTML(product, alt || "");
+    return tintedPhotoHTML(product, color || (product.colors && product.colors[0]));
   }
 
   function paintTints(scope) {
@@ -823,11 +833,12 @@
     chips += "<li>" + esc(useText(product)) + "</li>";
     if (product.custom) chips += "<li>" + esc(dict().custom) + "</li>";
     var dots = product.colors.map(function (color, index) {
+      if (!photoCanTint(product)) return swatchHTML(color);
       var on = index === 0;
       return '<button type="button" class="swatch-btn' + (on ? " is-on" : "") + '" data-card-color="' + esc(color) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(colorLabel(color)) + '">' + swatchHTML(color) + "</button>";
     }).join("");
     return '<article class="pcard">' +
-      '<div class="pcard-viz">' + tintedPhotoHTML(product, product.colors[0]) + "</div>" +
+      '<div class="pcard-viz">' + shotHTML(product, product.colors[0], "") + "</div>" +
       '<p class="code">' + esc(product.code) + "</p>" +
       '<div class="swatches">' + dots + "</div>" +
       '<h2><a href="' + href + '">' + esc(d.name) + "</a></h2>" +
@@ -1089,7 +1100,7 @@
     document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(function (el) { el.setAttribute("content", copy.summary); });
     root.innerHTML =
       '<p class="crumb"><a href="index.html">' + esc(d.nav_home) + '</a> / <a href="catalog.html">' + esc(d.nav_products) + '</a> / <a href="catalog.html?cat=' + product.cat + '">' + esc(cat) + "</a> / <span>" + esc(copy.name) + "</span></p>" +
-      '<div class="product-layout"><div class="product-viz">' + tintedPhotoHTML(product, product.colors[0]) + "</div><div>" +
+      '<div class="product-layout"><div class="product-viz">' + shotHTML(product, product.colors[0], copy.name) + "</div><div>" +
       '<p class="code">' + esc(product.code) + "</p><h1>" + esc(copy.name) + "</h1><p class=\"lede\">" + esc(copy.summary) + "</p>" +
       (tactile ? '<p class="note-line">' + esc(tactile) + "</p>" : "") +
       '<ul class="chips"><li>' + esc(useText(product)) + "</li>" + (product.custom ? "<li>" + esc(d.custom) + "</li>" : "") + "<li>" + esc(unitLabel(product.unit)) + "</li></ul>" +
@@ -1157,7 +1168,7 @@
       var options = '<option value="">' + esc(d.color_open) + "</option>" + product.colors.map(function (color) {
         return '<option value="' + esc(color) + '"' + (line.color === color ? " selected" : "") + ">" + esc(colorLabel(color)) + "</option>";
       }).join("");
-      return '<article class="qline"><div>' + tintedPhotoHTML(product, line.color) + "</div><div>" +
+      return '<article class="qline"><div>' + shotHTML(product, line.color, "") + "</div><div>" +
         '<p class="code">' + esc(product.code) + "</p><h2><a href=\"produs.html?p=" + encodeURIComponent(product.id) + '">' + esc(copy.name) + "</a></h2>" +
         '<label class="field"><span>' + esc(d.color) + '</span><select data-color-key="' + esc(line.key) + '">' + options + "</select></label>" +
         '<label class="field"><span>' + esc(d.note_ph) + '</span><input data-note="' + esc(line.key) + '" maxlength="240" value="' + esc(line.note || "") + '"></label></div>' +
