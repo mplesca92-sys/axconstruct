@@ -1,4 +1,4 @@
-/* Catalog AX Acces. Textele de produs se editează aici.
+/* Catalog AX ACCES. Textele de produs se editează aici.
    Prețurile nu stau pe site: fiecare poziție intră în solicitarea de ofertă. */
 window.AX_CATS = [
   {

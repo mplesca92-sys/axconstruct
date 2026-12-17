@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://mplesca92-sys.github.io/axconstruct/sitemap.xml
 Sitemap: https://axconstruct.md/sitemap.xml

@@ -1,4 +1,4 @@
-/* AX Acces — date de contact
+/* AX ACCES — date de contact
    Completează înainte de publicare.
    Lasă gol ce nu ai încă: câmpul rămâne ascuns.
 
@@ -9,12 +9,12 @@
    formEndpoint opțional, URL Formspree. Gol = se deschide emailul, gata scris.
 */
 window.AX_MAG = {
-  brand: "AX Acces",
+  brand: "AX ACCES",
   legal: "",
   email: "mplesca92@gmail.com",
   phoneTel: "+37368365000",
   phonePretty: "068 365 000",
-  whatsapp: "",
+  whatsapp: "37368365000",
   hours: "Luni–vineri · 08:00–18:00",
   hoursEn: "Monday–Friday · 08:00–18:00",
   hoursRu: "Понедельник–пятница · 08:00–18:00",

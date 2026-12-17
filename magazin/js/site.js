@@ -14,6 +14,8 @@
       nav_projects: "Proiecte",
       nav_resources: "Resurse",
       nav_contact: "Contact",
+      privacy: "Confidențialitate",
+      terms: "Termeni",
       quote: "Ofertă",
       open_menu: "Deschide meniul",
       close_menu: "Închide meniul",
@@ -38,6 +40,9 @@
       use: "Utilizare",
       all: "Toate",
       clear: "Resetează filtrele",
+    sort: "Sortează",
+    sort_name: "Nume",
+    sort_code: "Cod",
       empty: "Niciun produs nu corespunde filtrelor.",
       color: "Culoare",
       color_open: "De stabilit",
@@ -50,6 +55,8 @@
       no_product: "Acest cod nu este în catalog.",
       back_catalog: "Înapoi la catalog",
       compliance: "Potrivirea cu proiectul și cu NCM C.01.16:2025 se confirmă la ofertă, după cote și suport.",
+      tactile_warn: "Suprafață de avertizare, cu butoni. Nu este placă de ghidaj.",
+      tactile_guide: "Suprafață de ghidaj, cu nervuri longitudinale. Nu este placă de avertizare.",
       remove: "Elimină",
       note_ph: "Observație pentru această poziție",
       positions: "Poziții în ofertă",
@@ -61,6 +68,10 @@
       copied: "Textul a fost copiat.",
       mail_opened: "S-a deschis e-mailul cu solicitarea completată. Apasă Trimite în aplicația de e-mail.",
       sent: "Solicitarea a fost trimisă. Revenim cu oferta.",
+      files: "Atașamente",
+      files_hint: "PDF, Excel, DWG sau imagine. Cel mult 4 fișiere, 8 MB fiecare.",
+      err_files: "Atașează cel mult 4 fișiere PDF, Excel, DWG sau imagine, de maximum 8 MB fiecare.",
+      files_pending: "Textul s-a deschis în e-mail. Atașează acolo fișierele alese: programul de e-mail nu le primește singur.",
       send_fail: "Nu am putut trimite automat. Copiază textul sau scrie-ne pe e-mail.",
       too_long: "Textul este lung pentru e-mailul automat. Copiază-l și trimite-l la adresa din pagină.",
       need_items: "Adaugă cel puțin un produs în ofertă.",
@@ -74,7 +85,7 @@
       email: "E-mail",
       hours: "Program",
       wa: "WhatsApp",
-      print_brand: "AX Acces · solicitare de ofertă",
+      print_brand: "AX ACCES · solicitare de ofertă",
       materials: {
         poliuretan: "Poliuretan", pvc: "PVC", inox: "Inox", aluminiu: "Aluminiu",
         acril: "Acril", cauciuc: "Cauciuc", compozit: "Compozit"
@@ -111,6 +122,8 @@
       nav_projects: "Projects",
       nav_resources: "Resources",
       nav_contact: "Contact",
+      privacy: "Privacy",
+      terms: "Terms",
       quote: "Quote",
       open_menu: "Open menu",
       close_menu: "Close menu",
@@ -135,6 +148,9 @@
       use: "Use",
       all: "All",
       clear: "Reset filters",
+    sort: "Sort",
+    sort_name: "Name",
+    sort_code: "Code",
       empty: "No product matches these filters.",
       color: "Colour",
       color_open: "To be confirmed",
@@ -147,6 +163,8 @@
       no_product: "This code is not in the catalogue.",
       back_catalog: "Back to the catalogue",
       compliance: "Fit with the project and with NCM C.01.16:2025 is confirmed in the quote, from levels and substrate.",
+      tactile_warn: "Warning surface, with raised studs. This is not a guidance tile.",
+      tactile_guide: "Guidance surface, with raised longitudinal bars. This is not a warning tile.",
       remove: "Remove",
       note_ph: "Note for this line",
       positions: "Lines in the quote",
@@ -158,6 +176,10 @@
       copied: "The text was copied.",
       mail_opened: "Your email app opened with the request filled in. Press Send there.",
       sent: "The request was sent. We will reply with a quote.",
+      files: "Attachments",
+      files_hint: "PDF, Excel, DWG or an image. Up to 4 files, 8 MB each.",
+      err_files: "Attach up to 4 PDF, Excel, DWG or image files, 8 MB each.",
+      files_pending: "The text opened in your mail app. Attach the chosen files there: the mail app does not receive them on its own.",
       send_fail: "The request could not be sent automatically. Copy the text or email us.",
       too_long: "The text is too long for an automatic email. Copy it and send it to the address on the page.",
       need_items: "Add at least one product to the quote.",
@@ -171,7 +193,7 @@
       email: "Email",
       hours: "Hours",
       wa: "WhatsApp",
-      print_brand: "AX Acces · quote request",
+      print_brand: "AX ACCES · quote request",
       materials: {
         poliuretan: "Polyurethane", pvc: "PVC", inox: "Stainless steel", aluminiu: "Aluminium",
         acril: "Acrylic", cauciuc: "Rubber", compozit: "Composite"
@@ -208,6 +230,8 @@
       nav_projects: "Проекты",
       nav_resources: "Ресурсы",
       nav_contact: "Контакты",
+      privacy: "Конфиденциальность",
+      terms: "Условия",
       quote: "Заявка",
       open_menu: "Открыть меню",
       close_menu: "Закрыть меню",
@@ -232,6 +256,9 @@
       use: "Применение",
       all: "Все",
       clear: "Сбросить фильтры",
+    sort: "Сортировка",
+    sort_name: "Название",
+    sort_code: "Код",
       empty: "Ни одно изделие не подходит под фильтры.",
       color: "Цвет",
       color_open: "Уточняется",
@@ -244,6 +271,8 @@
       no_product: "Этого кода нет в каталоге.",
       back_catalog: "Назад в каталог",
       compliance: "Соответствие проекту и NCM C.01.16:2025 подтверждаем в предложении, по отметкам и основанию.",
+      tactile_warn: "Предупреждающая поверхность, с конусами. Это не направляющая плитка.",
+      tactile_guide: "Направляющая поверхность, с продольными рифами. Это не предупреждающая плитка.",
       remove: "Удалить",
       note_ph: "Примечание к этой позиции",
       positions: "Позиции в заявке",
@@ -255,6 +284,10 @@
       copied: "Текст скопирован.",
       mail_opened: "Открылась почта с заполненной заявкой. Нажмите «Отправить» в почтовой программе.",
       sent: "Заявка отправлена. Вернёмся с предложением.",
+      files: "Вложения",
+      files_hint: "PDF, Excel, DWG или изображение. Не больше 4 файлов, по 8 МБ.",
+      err_files: "Приложите не больше 4 файлов PDF, Excel, DWG или изображений, до 8 МБ каждый.",
+      files_pending: "Текст открылся в почте. Приложите выбранные файлы там: почтовая программа не получает их сама.",
       send_fail: "Автоматически отправить не удалось. Скопируйте текст или напишите нам на почту.",
       too_long: "Текст слишком длинный для автоматического письма. Скопируйте его и отправьте на адрес со страницы.",
       need_items: "Добавьте в заявку хотя бы одно изделие.",
@@ -268,7 +301,7 @@
       email: "Эл. почта",
       hours: "График",
       wa: "WhatsApp",
-      print_brand: "AX Acces · запрос предложения",
+      print_brand: "AX ACCES · запрос предложения",
       materials: {
         poliuretan: "Полиуретан", pvc: "ПВХ", inox: "Нержавеющая сталь", aluminiu: "Алюминий",
         acril: "Акрил", cauciuc: "Резина", compozit: "Композит"
@@ -409,12 +442,14 @@
     toast.timer = setTimeout(function () { el.classList.remove("show"); }, 3200);
   }
 
-  function markSVG(bg, dot) {
-    return '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-      '<rect width="32" height="32" rx="8" fill="' + bg + '"/>' +
-      '<circle cx="9" cy="11" r="2.1" fill="' + dot + '"/><circle cx="16" cy="11" r="2.1" fill="' + dot + '"/><circle cx="23" cy="11" r="2.1" fill="' + dot + '"/>' +
-      '<circle cx="9" cy="18" r="2.1" fill="' + dot + '"/><circle cx="16" cy="18" r="2.1" fill="' + dot + '"/><circle cx="23" cy="18" r="2.1" fill="' + dot + '"/>' +
-      '<circle cx="16" cy="25" r="2.1" fill="' + dot + '"/></svg>';
+  function markSVG() {
+    return '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect width="48" height="48" fill="#0E1C2F"/>' +
+      '<rect x="0.8" y="0.8" width="46.4" height="46.4" fill="none" stroke="#F4F1EA" stroke-width="1.6"/>' +
+      '<path d="M18 8H36V26H18Z" fill="none" stroke="#F4F1EA" stroke-width="1.7"/>' +
+      '<path d="M7 34L18 23H42" fill="none" stroke="#C4A46A" stroke-width="1.8"/>' +
+      '<path d="M8 39H26M8 42.5H21M8 46H16" fill="none" stroke="#C4A46A" stroke-width="1.5"/>' +
+      "</svg>";
   }
 
   function dots(x0, y0, cols, rows, gap, r, fill) {
@@ -599,8 +634,8 @@
       '<button type="button" data-set-lang="en" aria-pressed="' + (lang === "en") + '">EN</button>' +
       "</div></div></div>" +
       '<div class="head"><div class="head-in">' +
-      '<a class="logo" href="index.html">' + markSVG("#083091", "#FFC107") +
-      "<span><strong>" + esc(c.brand || "AX Acces") + "</strong><small>" + esc(cityText()) + "</small></span></a>" +
+      '<a class="logo" href="index.html">' + markSVG() +
+      "<span><strong>" + esc(c.brand || "AX ACCES") + "</strong><small>" + esc(cityText()) + "</small></span></a>" +
       '<nav class="desk-nav" aria-label="' + esc(d.nav_main) + '">' +
       navLink("index.html", "nav_home", "home") +
       '<div class="drop"><a href="catalog.html"' + (page() === "catalog" || page() === "product" ? ' aria-current="page"' : "") + ">" + esc(d.nav_products) + "</a>" +
@@ -643,7 +678,7 @@
       : "";
     slot.innerHTML =
       '<footer class="site-footer"><div class="wrap foot-grid">' +
-      '<div><div class="foot-brand">' + markSVG("#FFC107", "#083091") + "<strong>" + esc(c.brand || "AX Acces") + "</strong></div>" +
+      '<div><div class="foot-brand">' + markSVG() + "<strong>" + esc(c.brand || "AX ACCES") + "</strong></div>" +
       "<p>" + esc(d.footer_note) + "</p><p>" + esc(c.legal || "") + (c.legal ? " · " : "") + esc(cityText()) + "</p></div>" +
       "<div><h2>" + esc(d.col_catalog) + "</h2><ul>" + cats + "</ul></div>" +
       "<div><h2>" + esc(d.col_company) + "</h2><ul>" +
@@ -651,12 +686,15 @@
       '<li><a href="proiecte.html">' + esc(d.nav_projects) + "</a></li>" +
       '<li><a href="resurse.html">' + esc(d.nav_resources) + "</a></li>" +
       '<li><a href="oferta.html">' + esc(d.quote) + "</a></li>" +
-      '<li><a href="contact.html">' + esc(d.nav_contact) + "</a></li></ul></div>" +
+      '<li><a href="contact.html">' + esc(d.nav_contact) + "</a></li>" +
+      '<li><a href="confidentialitate.html">' + esc(d.privacy) + "</a></li>" +
+      '<li><a href="termeni.html">' + esc(d.terms) + "</a></li></ul></div>" +
       "<div><h2>" + esc(d.col_contact) + "</h2><ul>" +
       "<li>" + esc(d.email) + ': <a href="mailto:' + esc(c.email || "") + '">' + esc(c.email || "") + "</a></li>" +
       phone + wa +
       "<li>" + esc(d.hours) + ": " + esc(hoursText()) + "</li></ul></div></div>" +
-      '<div class="wrap legal">' + new Date().getFullYear() + " · " + esc(c.brand || "AX Acces") + " · " + esc(d.rights) + "</div></footer>" +
+      '<div class="wrap legal">' + new Date().getFullYear() + " · " + esc(c.brand || "AX ACCES") + " · " + esc(d.rights) +
+      ' · <a href="confidentialitate.html">' + esc(d.privacy) + "</a> · <a href=\"termeni.html\">" + esc(d.terms) + "</a></div></footer>" +
       '<div id="toast" class="toast" role="status"></div>';
   };
 
@@ -674,6 +712,9 @@
     });
     var title = document.body.getAttribute("data-title-" + lang) || document.body.getAttribute("data-title-ro");
     if (title) document.title = title;
+    document.querySelectorAll("[data-alt-ro]").forEach(function (el) {
+      el.alt = el.getAttribute("data-alt-" + lang) || el.getAttribute("data-alt-ro") || "";
+    });
   }
 
   function resultLabel(n) {
@@ -696,7 +737,8 @@
       q: String(data.get("q") || ""),
       cat: String(data.get("cat") || ""),
       mat: data.getAll("mat"),
-      use: data.getAll("use")
+      use: data.getAll("use"),
+      sort: (document.getElementById("sort") || {}).value || "name"
     };
   }
 
@@ -706,6 +748,7 @@
     if (state.cat) params.set("cat", state.cat);
     state.mat.forEach(function (id) { params.append("mat", id); });
     state.use.forEach(function (id) { params.append("use", id); });
+    if (state.sort && state.sort !== "name") params.set("sort", state.sort);
     var qs = params.toString();
     history.replaceState(null, "", qs ? "catalog.html?" + qs : "catalog.html");
   }
@@ -728,7 +771,10 @@
     var state = readCatalogForm();
     var lang = getLang();
     var list = PRODUCTS.filter(function (p) { return matchProduct(p, state); });
-    list.sort(function (a, b) { return loc(a).name.localeCompare(loc(b).name, lang); });
+    list.sort(function (a, b) {
+      if (state.sort === "code") return a.code.localeCompare(b.code);
+      return loc(a).name.localeCompare(loc(b).name, lang);
+    });
     if (count) count.textContent = resultLabel(list.length);
     if (!list.length) {
       grid.innerHTML = '<div class="empty"><p>' + esc(dict().empty) + '</p><button type="button" class="btn btn-line" data-clear>' + esc(dict().clear) + "</button></div>";
@@ -766,12 +812,16 @@
       "<fieldset><legend>" + esc(d.use) + "</legend>" + uses + "</fieldset>" +
       '<button type="button" class="btn btn-line btn-small" data-clear>' + esc(d.clear) + "</button></form>" +
       '<div><div class="catalog-bar"><p id="result-count"></p>' +
+      '<label class="sort"><span>' + esc(d.sort) + '</span><select id="sort">' +
+      '<option value="name"' + ((params.get("sort") || "name") === "name" ? " selected" : "") + ">" + esc(d.sort_name) + "</option>" +
+      '<option value="code"' + (params.get("sort") === "code" ? " selected" : "") + ">" + esc(d.sort_code) + "</option></select></label>" +
       '<button type="button" class="btn btn-line btn-small filter-toggle" aria-expanded="false">' + esc(d.show_filters) + "</button></div>" +
       '<div id="grid" class="grid"></div></div>';
     root.className = "catalog-layout";
     var form = document.getElementById("filters");
     form.addEventListener("input", function () { writeCatalogUrl(readCatalogForm()); renderGrid(); });
     form.addEventListener("change", function () { writeCatalogUrl(readCatalogForm()); renderGrid(); });
+    document.getElementById("sort").addEventListener("change", function () { writeCatalogUrl(readCatalogForm()); renderGrid(); });
     renderGrid();
   }
 
@@ -787,7 +837,7 @@
     }
     var copy = loc(product);
     var cat = catName(product.cat);
-    document.title = copy.name + " · " + (cfg().brand || "AX Acces");
+    document.title = copy.name + " · " + (cfg().brand || "AX ACCES");
     var rows = copy.specs.map(function (row) {
       return "<tr><th scope=\"row\">" + esc(row[0]) + "</th><td>" + esc(row[1]) + "</td></tr>";
     }).join("");
@@ -795,10 +845,14 @@
       return '<label class="choice"><input type="radio" name="color" value="' + esc(color) + '"' + (index === 0 ? " checked" : "") + "><span>" + esc(colorLabel(color)) + "</span></label>";
     }).join("");
     var related = PRODUCTS.filter(function (item) { return item.cat === product.cat && item.id !== product.id; }).slice(0, 3);
+    var tactile = product.visual === "dots" ? d.tactile_warn : (product.visual === "bars" ? d.tactile_guide : "");
+    document.querySelectorAll('meta[property="og:title"]').forEach(function (el) { el.setAttribute("content", copy.name + " · " + (cfg().brand || "AX ACCES")); });
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(function (el) { el.setAttribute("content", copy.summary); });
     root.innerHTML =
       '<p class="crumb"><a href="index.html">' + esc(d.nav_home) + '</a> / <a href="catalog.html">' + esc(d.nav_products) + '</a> / <a href="catalog.html?cat=' + product.cat + '">' + esc(cat) + "</a> / <span>" + esc(copy.name) + "</span></p>" +
       '<div class="product-layout"><div class="product-viz">' + photoHTML(product, copy.name) + "</div><div>" +
       '<p class="code">' + esc(product.code) + "</p><h1>" + esc(copy.name) + "</h1><p class=\"lede\">" + esc(copy.summary) + "</p>" +
+      (tactile ? '<p class="note-line">' + esc(tactile) + "</p>" : "") +
       '<ul class="chips"><li>' + esc(useText(product)) + "</li>" + (product.custom ? "<li>" + esc(d.custom) + "</li>" : "") + "<li>" + esc(unitLabel(product.unit)) + "</li></ul>" +
       "<h2>" + esc(d.specs) + '</h2><table class="spec">' + rows + "</table>" +
       '<p class="note-line">' + esc(d.compliance) + "</p>" +
@@ -883,7 +937,22 @@
     renderQuote();
   }
 
-  function quotePlain(data) {
+  function chosenFiles(form) {
+    var input = form.querySelector('input[type="file"][name="files"]');
+    if (!input || !input.files) return [];
+    return Array.prototype.slice.call(input.files);
+  }
+
+  function filesOk(files) {
+    var ok = /\.(pdf|xls|xlsx|dwg|jpe?g|png|webp)$/i;
+    if (files.length > 4) return false;
+    for (var i = 0; i < files.length; i++) {
+      if (files[i].size > 8 * 1024 * 1024 || !ok.test(files[i].name)) return false;
+    }
+    return true;
+  }
+
+  function quotePlain(data, files) {
     var d = dict();
     var lines = getCart().map(function (line, index) {
       var product = productById(line.id);
@@ -894,7 +963,7 @@
     }).filter(Boolean);
     var names = d.projects || {};
     return [
-      (cfg().brand || "AX Acces") + " · " + d.mail_title,
+      (cfg().brand || "AX ACCES") + " · " + d.mail_title,
       "",
       d.mail_name + ": " + data.name,
       d.mail_company + ": " + (data.company || "-"),
@@ -906,7 +975,9 @@
       d.mail_message + ": " + (data.message || "-"),
       "",
       d.positions + ":",
-      lines.join("\n") || "-"
+      lines.join("\n") || "-",
+      "",
+      d.files + ": " + ((files && files.length) ? files.map(function (file) { return file.name; }).join(", ") : "-")
     ].join("\n");
   }
 
@@ -960,7 +1031,9 @@
     if (mode === "quote" && !data.project) errors.project = d.err_project;
     if (!form.querySelector('input[name="consent"]').checked) errors.consent = d.need_consent;
     if (mode === "quote" && !getCart().length) errors.cart = d.need_items;
-    return { errors: errors, data: data };
+    var files = chosenFiles(form);
+    if (files.length && !filesOk(files)) errors.files = d.err_files;
+    return { errors: errors, data: data, files: files };
   }
 
   function setStatus(id, kind, message) {
@@ -970,28 +1043,30 @@
     el.textContent = message || "";
   }
 
-  async function deliver(text, data) {
+  async function deliver(text, data, files) {
     var endpoint = String(cfg().formEndpoint || "").trim();
-    var subject = (cfg().brand || "AX Acces") + " · " + dict().mail_title;
+    var subject = (cfg().brand || "AX ACCES") + " · " + dict().mail_title;
+    files = files || [];
     if (endpoint) {
+      var body = new FormData();
+      body.append("name", data.name);
+      body.append("email", data.email);
+      body.append("phone", data.phone);
+      body.append("company", data.company || "");
+      body.append("message", text);
+      body.append("_subject", subject);
+      files.forEach(function (file) { body.append("attachment", file, file.name); });
       var response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          company: data.company,
-          message: text,
-          _subject: subject
-        })
+        headers: { "Accept": "application/json" },
+        body: body
       });
       if (!response.ok) throw new Error("endpoint");
       return "endpoint";
     }
     if (text.length > 1800) return "toolong";
     window.location.href = "mailto:" + (cfg().email || "") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-    return "mailto";
+    return files.length ? "mailto-files" : "mailto";
   }
 
   function initForms() {
@@ -1005,16 +1080,17 @@
         if (result.errors.bot) return;
         if (Object.keys(result.errors).length) {
           showErrors(form, result.errors);
-          var extra = [result.errors.cart, result.errors.consent].filter(Boolean).join(" ");
+          var extra = [result.errors.cart, result.errors.consent, result.errors.files].filter(Boolean).join(" ");
           if (extra) setStatus(statusId, "bad", extra);
           return;
         }
-        var text = quotePlain(result.data);
+        var text = quotePlain(result.data, result.files);
         var button = form.querySelector("button[type=submit]");
         button.disabled = true;
-        deliver(text, result.data).then(function (how) {
+        deliver(text, result.data, result.files).then(function (how) {
           var d = dict();
           if (how === "endpoint") setStatus(statusId, "ok", d.sent);
+          else if (how === "mailto-files") setStatus(statusId, "ok", d.files_pending);
           else if (how === "mailto") setStatus(statusId, "ok", d.mail_opened);
           else setStatus(statusId, "bad", d.too_long);
         }).catch(function () {
@@ -1028,7 +1104,7 @@
       if (copy) {
         copy.addEventListener("click", function () {
           var result = validate(form, form.getAttribute("data-form"));
-          var text = form._lastText || quotePlain(result.data);
+          var text = form._lastText || quotePlain(result.data, result.files);
           navigator.clipboard.writeText(text).then(function () {
             setStatus(form.getAttribute("data-status"), "ok", dict().copied);
           }).catch(function () {

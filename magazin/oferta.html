@@ -3,17 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solicitare de ofertă — AX Acces</title>
+  <title>Solicitare de ofertă — AX ACCES</title>
   <meta name="description" content="Trimite lista de produse de accesibilitate. Primești preț și termen.">
-  <meta name="theme-color" content="#083091">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AX ACCES">
+  <meta property="og:title" content="Solicitare de ofertă — AX ACCES">
+  <meta property="og:description" content="Trimite lista de produse de accesibilitate. Primești preț și termen.">
+  <meta property="og:locale" content="ro_RO">
+  <meta name="theme-color" content="#0E1C2F">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>try { var axLang = localStorage.getItem("axacces-lang"); if (axLang === "en" || axLang === "ru") document.documentElement.lang = axLang; } catch (e) {}</script>
 </head>
-<body data-page="quote" data-title-ro="Solicitare de ofertă — AX Acces" data-title-en="Quote request — AX Acces" data-title-ru="Запрос предложения — AX Acces">
+<body data-page="quote" data-title-ro="Solicitare de ofertă — AX ACCES" data-title-en="Quote request — AX ACCES" data-title-ru="Запрос предложения — AX ACCES">
   <a class="skip" href="#continut" data-ro="Sari la conținut" data-en="Skip to content" data-ru="К содержанию">Sari la conținut</a>
   <div id="site-header"></div>
   <script src="js/config.js"></script>
@@ -58,7 +63,8 @@
             </select>
             <span class="err" data-err="project"></span>
           </label>
-          <label class="field" data-field="message"><span data-ro="Mesaj (opțional)" data-en="Message (optional)" data-ru="Сообщение (необязательно)">Mesaj (opțional)</span><textarea name="message" data-ro-placeholder="Cote, termen dorit, întrebări pentru specificație" data-en-placeholder="Levels, the date you need, questions for the specification" data-ru-placeholder="Отметки, желаемый срок, вопросы к спецификации" placeholder="Cote, termen dorit, întrebări pentru specificație"></textarea></label>
+          <label class="field" data-field="message"><span data-ro="Descrierea proiectului (opțional)" data-en="Project description (optional)" data-ru="Описание проекта (необязательно)">Descrierea proiectului (opțional)</span><textarea name="message" data-ro-placeholder="Cote, termen dorit, întrebări pentru specificație" data-en-placeholder="Levels, the date you need, questions for the specification" data-ru-placeholder="Отметки, желаемый срок, вопросы к спецификации" placeholder="Cote, termen dorit, întrebări pentru specificație"></textarea></label>
+          <label class="field" data-field="files"><span data-ro="Atașamente (opțional)" data-en="Attachments (optional)" data-ru="Вложения (необязательно)">Atașamente (opțional)</span><input name="files" type="file" multiple accept=".pdf,.xls,.xlsx,.dwg,.jpg,.jpeg,.png,.webp,application/pdf,image/*"><span class="err" data-err="files"></span><span class="note-line" data-ro="PDF, Excel, DWG sau imagine. Cel mult 4 fișiere, 8 MB fiecare. Dacă se deschide programul de e-mail, atașezi fișierele acolo." data-en="PDF, Excel, DWG or an image. Up to 4 files, 8 MB each. If a mail app opens, attach the files there." data-ru="PDF, Excel, DWG или изображение. Не больше 4 файлов, по 8 МБ. Если откроется почта, приложите файлы там.">PDF, Excel, DWG sau imagine. Cel mult 4 fișiere, 8 MB fiecare. Dacă se deschide programul de e-mail, atașezi fișierele acolo.</span></label>
           <label class="check" data-field="consent"><input type="checkbox" name="consent"><span><span data-ro="Sunt de acord să fiu contactat în legătură cu această solicitare." data-en="I agree to be contacted about this request." data-ru="Согласен, чтобы со мной связались по этой заявке.">Sunt de acord să fiu contactat în legătură cu această solicitare.</span><span class="err" data-err="consent"></span></span></label>
           <button class="btn btn-amber" type="submit" data-ro="Trimite solicitarea" data-en="Send the request" data-ru="Отправить заявку">Trimite solicitarea</button>
           <button class="btn btn-line" type="button" data-copy data-ro="Copiază textul" data-en="Copy the text" data-ru="Скопировать текст">Copiază textul</button>
