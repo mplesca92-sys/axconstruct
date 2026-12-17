@@ -587,6 +587,233 @@
     return '<img class="photo" src="assets/products/' + product.id + '.jpg" alt="' + esc(alt || "") + '" width="1200" height="1200"' + (alt ? ' fetchpriority="high"' : ' loading="lazy"') + ">";
   }
 
+  var photoData = {};
+  var photoTint = {
+    galben: [[168, 112, 0], [255, 204, 24]],
+    gri: [[68, 70, 72], [154, 156, 158]],
+    negru: [[8, 8, 10], [42, 44, 46]],
+    alb: [[206, 204, 198], [250, 249, 246]],
+    albastru: [[12, 42, 92], [58, 112, 176]],
+    inox: [[112, 116, 122], [210, 214, 218]],
+    aluminiu: [[128, 128, 122], [214, 212, 204]]
+  };
+  var swatchHex = {
+    galben: "#E2B100",
+    gri: "#8B8E92",
+    negru: "#1A1C1F",
+    alb: "#F3F1EC",
+    albastru: "#1A4478",
+    inox: "#C0C4C8",
+    aluminiu: "#C4C2B8"
+  };
+
+  function swatchHTML(color) {
+    return '<i class="swatch" style="background:' + (swatchHex[color] || "#C8C8C8") + '" aria-hidden="true"></i>';
+  }
+
+  function sampleBg(imageData) {
+    var w = imageData.width;
+    var h = imageData.height;
+    var s = imageData.data;
+    var r = 0;
+    var g = 0;
+    var b = 0;
+    var n = 0;
+    var span = Math.min(32, (w / 8) | 0);
+    var y;
+    var x;
+    for (y = 2; y < span; y += 4) {
+      for (x = 2; x < span; x += 4) {
+        var corners = [y * w + x, y * w + (w - 1 - x), (h - 1 - y) * w + x, (h - 1 - y) * w + (w - 1 - x)];
+        var k;
+        for (k = 0; k < corners.length; k++) {
+          var i = corners[k] * 4;
+          r += s[i];
+          g += s[i + 1];
+          b += s[i + 2];
+          n++;
+        }
+      }
+    }
+    return [r / n, g / n, b / n];
+  }
+
+  function backdropMask(imageData) {
+    var w = imageData.width;
+    var h = imageData.height;
+    var s = imageData.data;
+    var bg = sampleBg(imageData);
+    var mask = new Uint8Array(w * h);
+    var stack = new Int32Array(w * h);
+    var sp = 0;
+    function consider(x, y) {
+      var p = y * w + x;
+      if (mask[p]) return;
+      var i = p * 4;
+      var r = s[i];
+      var g = s[i + 1];
+      var b = s[i + 2];
+      var max = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      var min = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      var sat = max === 0 ? 0 : (max - min) / max;
+      if (sat > 0.16) return;
+      var dr = r - bg[0];
+      var dg = g - bg[1];
+      var db = b - bg[2];
+      if (Math.sqrt(dr * dr + dg * dg + db * db) > 30) return;
+      mask[p] = 1;
+      stack[sp++] = p;
+    }
+    var x;
+    var y;
+    for (x = 0; x < w; x++) { consider(x, 0); consider(x, h - 1); }
+    for (y = 0; y < h; y++) { consider(0, y); consider(w - 1, y); }
+    while (sp) {
+      var p = stack[--sp];
+      var px = p % w;
+      var py = (p / w) | 0;
+      if (px > 0) consider(px - 1, py);
+      if (px + 1 < w) consider(px + 1, py);
+      if (py > 0) consider(px, py - 1);
+      if (py + 1 < h) consider(px, py + 1);
+    }
+    return mask;
+  }
+
+  function photoFamily(imageData, mask) {
+    var s = imageData.data;
+    var n = 0;
+    var satSum = 0;
+    var lumSum = 0;
+    var hx = 0;
+    var hy = 0;
+    var p;
+    for (p = 0; p < mask.length; p++) {
+      if (mask[p]) continue;
+      var i = p * 4;
+      var r = s[i];
+      var g = s[i + 1];
+      var b = s[i + 2];
+      var max = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      var min = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      var sat = max === 0 ? 0 : (max - min) / max;
+      var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      satSum += sat;
+      lumSum += lum;
+      n++;
+      if (sat > 0.15 && max !== min) {
+        var hue = 0;
+        var d = max - min;
+        if (max === r) hue = ((g - b) / d) % 6;
+        else if (max === g) hue = (b - r) / d + 2;
+        else hue = (r - g) / d + 4;
+        hue *= 60;
+        if (hue < 0) hue += 360;
+        var rad = hue * Math.PI / 180;
+        hx += Math.cos(rad) * sat;
+        hy += Math.sin(rad) * sat;
+      }
+    }
+    if (!n) return "";
+    var satAvg = satSum / n;
+    var lumAvg = lumSum / n;
+    var hueAvg = (Math.atan2(hy, hx) * 180 / Math.PI + 360) % 360;
+    if (satAvg > 0.22) {
+      if (hueAvg >= 28 && hueAvg <= 80) return "galben";
+      if (hueAvg >= 185 && hueAvg <= 265) return "albastru";
+      return "";
+    }
+    if (lumAvg > 0.8) return "alb";
+    if (lumAvg < 0.22) return "negru";
+    return "metal";
+  }
+
+  function keepsPhoto(color, family) {
+    if (!color) return true;
+    if (color === family) return true;
+    return family === "metal" && (color === "inox" || color === "aluminiu");
+  }
+
+  function loadPhoto(src, done) {
+    if (photoData[src]) { done(photoData[src]); return; }
+    var img = new Image();
+    img.onload = function () {
+      var scratch = document.createElement("canvas");
+      scratch.width = img.naturalWidth;
+      scratch.height = img.naturalHeight;
+      var ctx = scratch.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      var pixels = ctx.getImageData(0, 0, scratch.width, scratch.height);
+      var mask = backdropMask(pixels);
+      photoData[src] = { pixels: pixels, mask: mask, family: photoFamily(pixels, mask), bg: sampleBg(pixels) };
+      done(photoData[src]);
+    };
+    img.src = src;
+  }
+
+  function paintTint(canvas, photo, color) {
+    var ctx = canvas.getContext("2d");
+    var imageData = photo.pixels;
+    var tint = photoTint[color];
+    canvas.width = imageData.width;
+    canvas.height = imageData.height;
+    if (!tint || keepsPhoto(color, photo.family)) {
+      ctx.putImageData(imageData, 0, 0);
+      return;
+    }
+    var src = imageData.data;
+    var bg = photo.bg;
+    var out = ctx.createImageData(imageData.width, imageData.height);
+    var px = out.data;
+    var sh = tint[0];
+    var hi = tint[1];
+    var i;
+    for (i = 0; i < src.length; i += 4) {
+      var r = src[i];
+      var g = src[i + 1];
+      var b = src[i + 2];
+      var max = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      var min = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      var sat = max === 0 ? 0 : (max - min) / max;
+      var dr = r - bg[0];
+      var dg = g - bg[1];
+      var db = b - bg[2];
+      var dist = Math.sqrt(dr * dr + dg * dg + db * db);
+      var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      if (sat < 0.22 && dist < 52) {
+        px[i] = r;
+        px[i + 1] = g;
+        px[i + 2] = b;
+      } else {
+        var shade = (lum - 0.15) / 0.75;
+        if (shade < 0) shade = 0;
+        if (shade > 1) shade = 1;
+        px[i] = sh[0] + (hi[0] - sh[0]) * shade;
+        px[i + 1] = sh[1] + (hi[1] - sh[1]) * shade;
+        px[i + 2] = sh[2] + (hi[2] - sh[2]) * shade;
+      }
+      px[i + 3] = src[i + 3];
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+
+  function tintedPhotoHTML(product, color) {
+    var base = (product.colors && product.colors[0]) || "";
+    return '<canvas class="photo" role="img" data-tint="' + esc(product.id) + '" data-color="' + esc(color || base) + '" data-base="' + esc(base) + '"></canvas>';
+  }
+
+  function paintTints(scope) {
+    (scope || document).querySelectorAll("canvas[data-tint]").forEach(function (canvas) {
+      var id = canvas.getAttribute("data-tint");
+      var color = canvas.getAttribute("data-color") || "";
+      var base = canvas.getAttribute("data-base") || "";
+      loadPhoto("assets/products/" + id + ".jpg", function (photo) {
+        if (!canvas.isConnected) return;
+        paintTint(canvas, photo, color || base);
+      });
+    });
+  }
+
   function cardHTML(product) {
     var d = loc(product);
     var href = "produs.html?p=" + encodeURIComponent(product.id);
@@ -595,9 +822,14 @@
     }).join("");
     chips += "<li>" + esc(useText(product)) + "</li>";
     if (product.custom) chips += "<li>" + esc(dict().custom) + "</li>";
+    var dots = product.colors.map(function (color, index) {
+      var on = index === 0;
+      return '<button type="button" class="swatch-btn' + (on ? " is-on" : "") + '" data-card-color="' + esc(color) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(colorLabel(color)) + '">' + swatchHTML(color) + "</button>";
+    }).join("");
     return '<article class="pcard">' +
-      '<div class="pcard-viz">' + photoHTML(product, "") + "</div>" +
+      '<div class="pcard-viz">' + tintedPhotoHTML(product, product.colors[0]) + "</div>" +
       '<p class="code">' + esc(product.code) + "</p>" +
+      '<div class="swatches">' + dots + "</div>" +
       '<h2><a href="' + href + '">' + esc(d.name) + "</a></h2>" +
       '<p class="sum">' + esc(d.summary) + "</p>" +
       '<ul class="chips">' + chips + "</ul>" +
@@ -733,6 +965,7 @@
     var root = document.getElementById("featured");
     if (!root) return;
     root.innerHTML = PRODUCTS.filter(function (p) { return p.featured; }).map(cardHTML).join("");
+    paintTints(root);
   }
 
   function readCatalogForm() {
@@ -786,6 +1019,7 @@
       return;
     }
     grid.innerHTML = list.map(cardHTML).join("");
+    paintTints(grid);
   }
 
   function initCatalog() {
@@ -847,7 +1081,7 @@
       return "<tr><th scope=\"row\">" + esc(row[0]) + "</th><td>" + esc(row[1]) + "</td></tr>";
     }).join("");
     var colors = product.colors.map(function (color, index) {
-      return '<label class="choice"><input type="radio" name="color" value="' + esc(color) + '"' + (index === 0 ? " checked" : "") + "><span>" + esc(colorLabel(color)) + "</span></label>";
+      return '<label class="choice"><input type="radio" name="color" value="' + esc(color) + '"' + (index === 0 ? " checked" : "") + ">" + swatchHTML(color) + "<span>" + esc(colorLabel(color)) + "</span></label>";
     }).join("");
     var related = PRODUCTS.filter(function (item) { return item.cat === product.cat && item.id !== product.id; }).slice(0, 3);
     var tactile = product.visual === "dots" ? d.tactile_warn : (product.visual === "bars" ? d.tactile_guide : "");
@@ -855,7 +1089,7 @@
     document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(function (el) { el.setAttribute("content", copy.summary); });
     root.innerHTML =
       '<p class="crumb"><a href="index.html">' + esc(d.nav_home) + '</a> / <a href="catalog.html">' + esc(d.nav_products) + '</a> / <a href="catalog.html?cat=' + product.cat + '">' + esc(cat) + "</a> / <span>" + esc(copy.name) + "</span></p>" +
-      '<div class="product-layout"><div class="product-viz">' + photoHTML(product, copy.name) + "</div><div>" +
+      '<div class="product-layout"><div class="product-viz">' + tintedPhotoHTML(product, product.colors[0]) + "</div><div>" +
       '<p class="code">' + esc(product.code) + "</p><h1>" + esc(copy.name) + "</h1><p class=\"lede\">" + esc(copy.summary) + "</p>" +
       (tactile ? '<p class="note-line">' + esc(tactile) + "</p>" : "") +
       '<ul class="chips"><li>' + esc(useText(product)) + "</li>" + (product.custom ? "<li>" + esc(d.custom) + "</li>" : "") + "<li>" + esc(unitLabel(product.unit)) + "</li></ul>" +
@@ -869,7 +1103,7 @@
       '<button type="submit" class="btn btn-amber">' + esc(d.add) + "</button>" +
       '<button type="button" class="btn btn-line" data-print>' + esc(d.sheet) + "</button>" +
       '<p class="note-line">' + esc(d.no_pay) + "</p></form></div></div>" +
-      "<section class=\"section\"><h2>" + esc(d.related) + '</h2><div class="grid">' + related.map(cardHTML).join("") + "</div></section>";
+      "<section class=\"section no-print\"><h2>" + esc(d.related) + '</h2><div class="grid">' + related.map(cardHTML).join("") + "</div></section>";
     var form = document.getElementById("buy-form");
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -882,6 +1116,25 @@
       var input = document.getElementById("buy-qty");
       input.value = String(clampQty(parseInt(input.value, 10) + parseInt(step.getAttribute("data-qty-step"), 10)));
     });
+    function showColor(color) {
+      var canvas = root.querySelector(".product-viz canvas[data-tint]");
+      if (!canvas || !color) return;
+      canvas.setAttribute("data-color", color);
+      paintTints(root);
+    }
+    form.addEventListener("click", function (event) {
+      var choice = fromEvent(event, ".choice");
+      if (!choice) return;
+      var input = choice.querySelector('input[name="color"]');
+      if (!input) return;
+      input.checked = true;
+      showColor(input.value);
+    });
+    form.addEventListener("change", function (event) {
+      if (!event.target || event.target.name !== "color") return;
+      showColor(event.target.value);
+    });
+    paintTints(root);
   }
 
   function renderQuote() {
@@ -904,7 +1157,7 @@
       var options = '<option value="">' + esc(d.color_open) + "</option>" + product.colors.map(function (color) {
         return '<option value="' + esc(color) + '"' + (line.color === color ? " selected" : "") + ">" + esc(colorLabel(color)) + "</option>";
       }).join("");
-      return '<article class="qline"><div>' + photoHTML(product, "") + "</div><div>" +
+      return '<article class="qline"><div>' + tintedPhotoHTML(product, line.color) + "</div><div>" +
         '<p class="code">' + esc(product.code) + "</p><h2><a href=\"produs.html?p=" + encodeURIComponent(product.id) + '">' + esc(copy.name) + "</a></h2>" +
         '<label class="field"><span>' + esc(d.color) + '</span><select data-color-key="' + esc(line.key) + '">' + options + "</select></label>" +
         '<label class="field"><span>' + esc(d.note_ph) + '</span><input data-note="' + esc(line.key) + '" maxlength="240" value="' + esc(line.note || "") + '"></label></div>' +
@@ -915,6 +1168,7 @@
         "<span>" + esc(unitLabel(product.unit)) + "</span>" +
         '<button type="button" class="linkish" data-remove="' + esc(line.key) + '">' + esc(d.remove) + "</button></div></article>";
     }).join("") + '<p class="note-line">' + esc(d.no_pay) + "</p>";
+    paintTints(box);
   }
 
   function mutateCart(key, change) {
@@ -1187,6 +1441,22 @@
       var shown = filters.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(shown));
       toggle.textContent = shown ? dict().hide_filters : dict().show_filters;
+      return;
+    }
+    var dot = fromEvent(event, "[data-card-color]");
+    if (dot) {
+      event.preventDefault();
+      var card = dot.closest(".pcard");
+      var shot = card && card.querySelector("canvas[data-tint]");
+      if (shot) {
+        shot.setAttribute("data-color", dot.getAttribute("data-card-color"));
+        card.querySelectorAll("[data-card-color]").forEach(function (btn) {
+          var on = btn === dot;
+          btn.classList.toggle("is-on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        paintTints(card);
+      }
       return;
     }
     var printBtn = fromEvent(event, "[data-print]");
