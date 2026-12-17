@@ -19,8 +19,8 @@ window.AX_CATS = [
     id: "echipamente",
     ro: "Echipamente pentru accesibilitate",
     en: "Accessibility equipment",
-    roBlurb: "Bare, scaune de duș, accesorii de baie și alarmă în grupul sanitar.",
-    enBlurb: "Grab bars, shower seats, bathroom fittings and WC alarms."
+    roBlurb: "Bare fixe și rabatabile, scaune de duș, de baie și de cadă, accesorii și alarmă.",
+    enBlurb: "Fixed and hinged grab bars, shower, bath and bathtub seats, fittings and WC alarms."
   },
   {
     id: "rampe",
@@ -418,7 +418,7 @@ window.AX_PRODUCTS = [
         ["Material", "Oțel inoxidabil"],
         ["Rol", "Sprijin la closet"],
         ["Utilizare", "Interior"],
-        ["Variante", "Fix sau rabatabil, după spațiul cabinei"],
+        ["Variante", "Fix, lângă vas"],
         ["Confirmare", "Lungimea se alege după cotele cabinei"]
       ]
     },
@@ -429,7 +429,7 @@ window.AX_PRODUCTS = [
         ["Material", "Stainless steel"],
         ["Role", "Support at the WC"],
         ["Use", "Indoor"],
-        ["Versions", "Fixed or hinged, depending on the cabin"],
+        ["Versions", "Fixed, beside the pan"],
         ["Confirmation", "Length follows the cabin dimensions"]
       ]
     }
@@ -463,6 +463,102 @@ window.AX_PRODUCTS = [
         ["Use", "Indoor, wet area"],
         ["Fixing", "On a load-bearing wall"],
         ["Confirmation", "Depth and height are checked on the cabin drawing"]
+      ]
+    }
+  },
+  {
+    id: "bara-rabatabila",
+    code: "ACC-EQ-06",
+    cat: "echipamente",
+    visual: "handle",
+    materials: ["inox"],
+    uses: ["interior"],
+    colors: ["inox", "alb"],
+    unit: "buc",
+    ro: {
+      name: "Bară de sprijin rabatabilă",
+      summary: "Bară care se ridică spre perete, ca lângă vas sau în duș să rămână loc de transfer când nu e folosită.",
+      specs: [
+        ["Material", "Oțel inoxidabil sau finisaj alb"],
+        ["Tip", "Rabatabilă"],
+        ["Utilizare", "Interior, mediu umed"],
+        ["Montaj", "Pe perete a cărui rezistență se confirmă în proiect"],
+        ["Confirmare", "Lungimea se alege după cabina desenată"]
+      ]
+    },
+    en: {
+      name: "Hinged grab bar",
+      summary: "A bar that lifts toward the wall, so the transfer side by the pan or in the shower stays clear when it is not in use.",
+      specs: [
+        ["Material", "Stainless steel, or a white finish"],
+        ["Type", "Hinged"],
+        ["Use", "Indoor, wet room"],
+        ["Fixing", "Into a wall whose strength is confirmed in the design"],
+        ["Confirmation", "Length follows the drawn cabin"]
+      ]
+    }
+  },
+  {
+    id: "scaun-baie-reglabil",
+    code: "ACC-EQ-07",
+    cat: "echipamente",
+    visual: "seat",
+    materials: ["aluminiu"],
+    uses: ["interior"],
+    colors: ["alb"],
+    unit: "buc",
+    ro: {
+      name: "Scaun de baie reglabil",
+      summary: "Scaun de sine stătător, cu înălțime reglabilă, pentru duș sau lângă cadă. Nu înlocuiește scaunul rabatabil prins pe perete.",
+      specs: [
+        ["Tip", "De sine stătător, înălțime reglabilă"],
+        ["Variante", "Cu sau fără spătar. Șezutul poate fi fix sau rotativ"],
+        ["Utilizare", "Interior, zonă udă"],
+        ["Șezut", "Cu fante, ca apa să nu rămână pe el"],
+        ["Confirmare", "Înălțimea și lățimea se verifică la ofertă"]
+      ]
+    },
+    en: {
+      name: "Adjustable bath seat",
+      summary: "A freestanding seat with adjustable height, for the shower or beside the bath. It does not replace the wall-mounted folding seat.",
+      specs: [
+        ["Type", "Freestanding, height-adjustable"],
+        ["Versions", "With or without a backrest. The seat can be fixed or swivel"],
+        ["Use", "Indoor, wet area"],
+        ["Seat", "Slotted, so water does not sit on it"],
+        ["Confirmation", "Height and width are checked in the quote"]
+      ]
+    }
+  },
+  {
+    id: "scaun-cada",
+    code: "ACC-EQ-08",
+    cat: "echipamente",
+    visual: "seat",
+    materials: ["aluminiu"],
+    uses: ["interior"],
+    colors: ["alb"],
+    unit: "buc",
+    ro: {
+      name: "Scaun pentru cadă",
+      summary: "Șezut la cadă, cu spătar, ca persoana să stea la marginea căzii. Nu este scaunul rabatabil de duș.",
+      specs: [
+        ["Tip", "Șezut la cadă"],
+        ["Variante", "Cu sau fără spătar"],
+        ["Utilizare", "Interior"],
+        ["Potrivire", "Lățimea se confirmă pe cada din proiect"],
+        ["Notă", "Poziția față de cadă se desenează, nu se alege din poză"]
+      ]
+    },
+    en: {
+      name: "Bathtub seat",
+      summary: "A seat at the bath, with a backrest, so a person can sit at the rim. It is not the folding shower seat.",
+      specs: [
+        ["Type", "Seat at the bathtub"],
+        ["Versions", "With or without a backrest"],
+        ["Use", "Indoor"],
+        ["Fit", "Width is confirmed against the bath in the design"],
+        ["Note", "Position relative to the bath is drawn, not picked from a photo"]
       ]
     }
   },
