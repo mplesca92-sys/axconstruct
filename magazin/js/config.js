@@ -10,7 +10,7 @@
 */
 window.AX_MAG = {
   brand: "AX Acces",
-  legal: "AX Construct",
+  legal: "",
   email: "mplesca92@gmail.com",
   phoneTel: "+37368365000",
   phonePretty: "068 365 000",
