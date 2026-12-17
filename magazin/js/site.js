@@ -442,13 +442,18 @@
     toast.timer = setTimeout(function () { el.classList.remove("show"); }, 3200);
   }
 
-  function markSVG() {
-    return '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-      '<rect width="48" height="48" fill="#0E1C2F"/>' +
-      '<rect x="0.8" y="0.8" width="46.4" height="46.4" fill="none" stroke="#F4F1EA" stroke-width="1.6"/>' +
-      '<path d="M18 8H36V26H18Z" fill="none" stroke="#F4F1EA" stroke-width="1.7"/>' +
-      '<path d="M7 34L18 23H42" fill="none" stroke="#C4A46A" stroke-width="1.8"/>' +
-      '<path d="M8 39H26M8 42.5H21M8 46H16" fill="none" stroke="#C4A46A" stroke-width="1.5"/>' +
+  function markSVG(onDark) {
+    var gold = "#C4A46A";
+    var disc = onDark ? "none" : "#0E1C2F";
+    var edge = onDark ? "2.2" : "0";
+    var cells = [[20, 20], [32, 20], [44, 20], [20, 32], [32, 32], [44, 32], [32, 44]];
+    var dots = cells.map(function (p) {
+      return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.8" fill="' + gold + '"/>';
+    }).join("");
+    return '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+      '<circle cx="32" cy="32" r="30" fill="' + disc + '" stroke="' + gold + '" stroke-width="' + edge + '"/>' +
+      (onDark ? "" : '<circle cx="32" cy="32" r="26" fill="none" stroke="' + gold + '" stroke-width="1.6"/>') +
+      dots +
       "</svg>";
   }
 
@@ -634,7 +639,7 @@
       '<button type="button" data-set-lang="en" aria-pressed="' + (lang === "en") + '">EN</button>' +
       "</div></div></div>" +
       '<div class="head"><div class="head-in">' +
-      '<a class="logo" href="index.html">' + markSVG() +
+      '<a class="logo" href="index.html">' + markSVG(false) +
       "<span><strong>" + esc(c.brand || "AX ACCES") + "</strong><small>" + esc(cityText()) + "</small></span></a>" +
       '<nav class="desk-nav" aria-label="' + esc(d.nav_main) + '">' +
       navLink("index.html", "nav_home", "home") +
@@ -678,7 +683,7 @@
       : "";
     slot.innerHTML =
       '<footer class="site-footer"><div class="wrap foot-grid">' +
-      '<div><div class="foot-brand">' + markSVG() + "<strong>" + esc(c.brand || "AX ACCES") + "</strong></div>" +
+      '<div><div class="foot-brand">' + markSVG(true) + "<strong>" + esc(c.brand || "AX ACCES") + "</strong></div>" +
       "<p>" + esc(d.footer_note) + "</p><p>" + esc(c.legal || "") + (c.legal ? " · " : "") + esc(cityText()) + "</p></div>" +
       "<div><h2>" + esc(d.col_catalog) + "</h2><ul>" + cats + "</ul></div>" +
       "<div><h2>" + esc(d.col_company) + "</h2><ul>" +

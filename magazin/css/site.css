@@ -91,7 +91,7 @@ a { color: var(--navy); }
   text-decoration: none;
   color: var(--ink);
 }
-.logo .mark { width: 40px; height: 40px; flex: none; }
+.logo .mark { width: 44px; height: 44px; flex: none; }
 .logo strong { display: block; font-size: 0.92rem; letter-spacing: 0.14em; font-weight: 600; }
 .logo small { display: block; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.02em; }
 .desk-nav { display: flex; align-items: center; gap: 4px; }
@@ -537,7 +537,7 @@ a { color: var(--navy); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .site-footer h2 { font-size: 0.95rem; }
 .foot-brand { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-.foot-brand .mark { width: 40px; height: 40px; }
+.foot-brand .mark { width: 44px; height: 44px; }
 .foot-brand strong { letter-spacing: 0.14em; font-weight: 600; font-size: 0.92rem; }
 .legal { border-top: 1px solid rgba(255, 255, 255, 0.16); margin-top: 22px; padding-top: 14px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.8); }
 
