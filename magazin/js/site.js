@@ -832,15 +832,14 @@
     }).join("");
     chips += "<li>" + esc(useText(product)) + "</li>";
     if (product.custom) chips += "<li>" + esc(dict().custom) + "</li>";
-    var dots = product.colors.map(function (color, index) {
-      if (!photoCanTint(product)) return swatchHTML(color);
+    var dots = photoCanTint(product) ? product.colors.map(function (color, index) {
       var on = index === 0;
       return '<button type="button" class="swatch-btn' + (on ? " is-on" : "") + '" data-card-color="' + esc(color) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(colorLabel(color)) + '">' + swatchHTML(color) + "</button>";
-    }).join("");
+    }).join("") : "";
     return '<article class="pcard">' +
       '<div class="pcard-viz">' + shotHTML(product, product.colors[0], "") + "</div>" +
       '<p class="code">' + esc(product.code) + "</p>" +
-      '<div class="swatches">' + dots + "</div>" +
+      (dots ? '<div class="swatches">' + dots + "</div>" : "") +
       '<h2><a href="' + href + '">' + esc(d.name) + "</a></h2>" +
       '<p class="sum">' + esc(d.summary) + "</p>" +
       '<ul class="chips">' + chips + "</ul>" +
@@ -1091,9 +1090,9 @@
     var rows = copy.specs.map(function (row) {
       return "<tr><th scope=\"row\">" + esc(row[0]) + "</th><td>" + esc(row[1]) + "</td></tr>";
     }).join("");
-    var colors = product.colors.map(function (color, index) {
+    var colors = photoCanTint(product) ? product.colors.map(function (color, index) {
       return '<label class="choice"><input type="radio" name="color" value="' + esc(color) + '"' + (index === 0 ? " checked" : "") + ">" + swatchHTML(color) + "<span>" + esc(colorLabel(color)) + "</span></label>";
-    }).join("");
+    }).join("") : "";
     var related = PRODUCTS.filter(function (item) { return item.cat === product.cat && item.id !== product.id; }).slice(0, 3);
     var tactile = product.visual === "dots" ? d.tactile_warn : (product.visual === "bars" ? d.tactile_guide : "");
     document.querySelectorAll('meta[property="og:title"]').forEach(function (el) { el.setAttribute("content", copy.name + " · " + (cfg().brand || "AX ACCES")); });
@@ -1106,7 +1105,7 @@
       '<ul class="chips"><li>' + esc(useText(product)) + "</li>" + (product.custom ? "<li>" + esc(d.custom) + "</li>" : "") + "<li>" + esc(unitLabel(product.unit)) + "</li></ul>" +
       "<h2>" + esc(d.specs) + '</h2><table class="spec">' + rows + "</table>" +
       '<p class="note-line">' + esc(d.compliance) + "</p>" +
-      '<form class="buy no-print" id="buy-form"><div class="field"><span>' + esc(d.color) + '</span><div class="choices">' + colors + "</div></div>" +
+      '<form class="buy no-print" id="buy-form">' + (colors ? '<div class="field"><span>' + esc(d.color) + '</span><div class="choices">' + colors + "</div></div>" : "") +
       '<div class="field"><span>' + esc(d.quantity) + ' (' + esc(unitLabel(product.unit)) + ')</span><div class="stepper">' +
       '<button type="button" data-qty-step="-1" aria-label="' + esc(d.decrease) + '">−</button>' +
       '<input id="buy-qty" inputmode="numeric" value="1" aria-label="' + esc(d.quantity) + '">' +
@@ -1168,9 +1167,12 @@
       var options = '<option value="">' + esc(d.color_open) + "</option>" + product.colors.map(function (color) {
         return '<option value="' + esc(color) + '"' + (line.color === color ? " selected" : "") + ">" + esc(colorLabel(color)) + "</option>";
       }).join("");
+      var colorField = photoCanTint(product)
+        ? '<label class="field"><span>' + esc(d.color) + '</span><select data-color-key="' + esc(line.key) + '">' + options + "</select></label>"
+        : "";
       return '<article class="qline"><div>' + shotHTML(product, line.color, "") + "</div><div>" +
         '<p class="code">' + esc(product.code) + "</p><h2><a href=\"produs.html?p=" + encodeURIComponent(product.id) + '">' + esc(copy.name) + "</a></h2>" +
-        '<label class="field"><span>' + esc(d.color) + '</span><select data-color-key="' + esc(line.key) + '">' + options + "</select></label>" +
+        colorField +
         '<label class="field"><span>' + esc(d.note_ph) + '</span><input data-note="' + esc(line.key) + '" maxlength="240" value="' + esc(line.note || "") + '"></label></div>' +
         '<div class="qtools"><div class="stepper">' +
         '<button type="button" data-line-step="-1" data-key="' + esc(line.key) + '" aria-label="' + esc(d.decrease) + '">−</button>' +
@@ -1229,7 +1231,8 @@
       if (!product) return "";
       var copy = loc(product);
       var note = line.note ? " · " + line.note : "";
-      return (index + 1) + ". " + product.code + " · " + copy.name + " · " + colorLabel(line.color) + " · " + clampQty(line.qty) + " " + unitLabel(product.unit) + note;
+      var tint = photoCanTint(product) ? " · " + colorLabel(line.color) : "";
+      return (index + 1) + ". " + product.code + " · " + copy.name + tint + " · " + clampQty(line.qty) + " " + unitLabel(product.unit) + note;
     }).filter(Boolean);
     var names = d.projects || {};
     return [
@@ -1420,7 +1423,9 @@
     var add = fromEvent(event, "[data-add]");
     if (add) {
       event.preventDefault();
-      addToQuote(add.getAttribute("data-add"), 1, "");
+      var card = add.closest(".pcard");
+      var picked = card && card.querySelector("[data-card-color][aria-pressed=true]");
+      addToQuote(add.getAttribute("data-add"), 1, picked ? picked.getAttribute("data-card-color") : "");
       return;
     }
     var clear = fromEvent(event, "[data-clear]");
