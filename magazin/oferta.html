@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitare de ofertă — AX Acces</title>
+  <meta name="description" content="Trimite lista de produse de accesibilitate. Primești preț și termen. Fără plată online.">
+  <meta name="theme-color" content="#083091">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>try { var axLang = localStorage.getItem("axacces-lang"); if (axLang === "en" || axLang === "ru") document.documentElement.lang = axLang; } catch (e) {}</script>
+</head>
+<body data-page="quote" data-title-ro="Solicitare de ofertă — AX Acces" data-title-en="Quote request — AX Acces" data-title-ru="Запрос предложения — AX Acces">
+  <a class="skip" href="#continut" data-ro="Sari la conținut" data-en="Skip to content" data-ru="К содержанию">Sari la conținut</a>
+  <div id="site-header"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/ru-products.js"></script>
+  <script src="js/site.js"></script>
+  <script>mountHeader()</script>
+  <main id="continut">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="crumb"><a href="index.html" data-ro="Acasă" data-en="Home" data-ru="Главная">Acasă</a> / <span data-ro="Ofertă" data-en="Quote" data-ru="Заявка">Ofertă</span></p>
+        <h1 data-ro="Solicitare de ofertă" data-en="Quote request" data-ru="Запрос предложения">Solicitare de ofertă</h1>
+        <p data-ro="Verifică pozițiile, apoi trimite datele. Revenim cu preț, termen și ce trebuie confirmat pe plan. Nu există plată cu cardul." data-en="Check the lines, then send your details. We reply with price, lead time and what must be confirmed on the drawing. There is no card payment." data-ru="Проверьте позиции и отправьте данные. Мы ответим ценой, сроком и тем, что нужно подтвердить на чертеже. Оплаты картой нет.">Verifică pozițiile, apoi trimite datele. Revenim cu preț, termen și ce trebuie confirmat pe plan. Nu există plată cu cardul.</p>
+        <p id="quote-count" class="note-line"></p>
+      </header>
+      <div class="quote-layout">
+        <div id="quote-lines"></div>
+        <form class="form-card stack" id="quote-form" data-form="quote" data-status="quote-status" novalidate>
+          <h2 data-ro="Datele tale" data-en="Your details" data-ru="Ваши данные">Datele tale</h2>
+          <p class="hp" hidden><label>Site <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form-row">
+            <label class="field" data-field="name"><span data-ro="Nume și prenume" data-en="Full name" data-ru="Имя и фамилия">Nume și prenume</span><input name="name" autocomplete="name"><span class="err" data-err="name"></span></label>
+            <label class="field" data-field="company"><span data-ro="Companie" data-en="Company" data-ru="Компания">Companie</span><input name="company" autocomplete="organization"><span class="err" data-err="company"></span></label>
+          </div>
+          <div class="form-row">
+            <label class="field" data-field="role"><span data-ro="Funcție (opțional)" data-en="Role (optional)" data-ru="Должность (необязательно)">Funcție (opțional)</span><input name="role" autocomplete="organization-title"></label>
+            <label class="field" data-field="city"><span data-ro="Localitate (opțional)" data-en="Town (optional)" data-ru="Населённый пункт (необязательно)">Localitate (opțional)</span><input name="city" autocomplete="address-level2"></label>
+          </div>
+          <div class="form-row">
+            <label class="field" data-field="phone"><span data-ro="Telefon" data-en="Phone" data-ru="Телефон">Telefon</span><input name="phone" type="tel" autocomplete="tel"><span class="err" data-err="phone"></span></label>
+            <label class="field" data-field="email"><span data-ro="E-mail" data-en="Email" data-ru="Эл. почта">E-mail</span><input name="email" type="email" autocomplete="email"><span class="err" data-err="email"></span></label>
+          </div>
+          <label class="field" data-field="project"><span data-ro="Tip proiect" data-en="Project type" data-ru="Тип проекта">Tip proiect</span>
+            <select name="project">
+              <option value="" data-ro="Alege tipul proiectului" data-en="Choose the project type" data-ru="Выберите тип проекта">Alege tipul proiectului</option>
+              <option value="public" data-ro="Instituție publică" data-en="Public institution" data-ru="Государственное учреждение">Instituție publică</option>
+              <option value="commercial" data-ro="Comercial" data-en="Commercial" data-ru="Коммерческий">Comercial</option>
+              <option value="residential" data-ro="Rezidențial" data-en="Residential" data-ru="Жилой">Rezidențial</option>
+              <option value="medical" data-ro="Medical" data-en="Medical" data-ru="Медицинский">Medical</option>
+              <option value="education" data-ro="Educație" data-en="Education" data-ru="Образование">Educație</option>
+              <option value="other" data-ro="Altul" data-en="Other" data-ru="Другое">Altul</option>
+            </select>
+            <span class="err" data-err="project"></span>
+          </label>
+          <label class="field" data-field="message"><span data-ro="Mesaj (opțional)" data-en="Message (optional)" data-ru="Сообщение (необязательно)">Mesaj (opțional)</span><textarea name="message" data-ro-placeholder="Cote, termen dorit, întrebări pentru specificație" data-en-placeholder="Levels, the date you need, questions for the specification" data-ru-placeholder="Отметки, желаемый срок, вопросы к спецификации" placeholder="Cote, termen dorit, întrebări pentru specificație"></textarea></label>
+          <label class="check" data-field="consent"><input type="checkbox" name="consent"><span><span data-ro="Sunt de acord să fiu contactat în legătură cu această solicitare." data-en="I agree to be contacted about this request." data-ru="Согласен, чтобы со мной связались по этой заявке.">Sunt de acord să fiu contactat în legătură cu această solicitare.</span><span class="err" data-err="consent"></span></span></label>
+          <button class="btn btn-amber" type="submit" data-ro="Trimite solicitarea" data-en="Send the request" data-ru="Отправить заявку">Trimite solicitarea</button>
+          <button class="btn btn-line" type="button" data-copy data-ro="Copiază textul" data-en="Copy the text" data-ru="Скопировать текст">Copiază textul</button>
+          <p id="quote-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script>mountFooter(); boot();</script>
+</body>
+</html>
